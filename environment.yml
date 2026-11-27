@@ -1,0 +1,18 @@
+# Conda environment to run the code of this repository (CPU and GPU methods).
+#   conda env create -f environment.yml
+#   conda activate kemeny-bbgpu
+#
+# Versions match the environment used for the thesis experiments (Windows, NVIDIA RTX 4070 Ti SUPER).
+# Numba 0.65 still ships the built-in CUDA target, which uses the CUDA toolkit installed by `cudatoolkit`.
+# The NVIDIA driver must support CUDA 11.8 (any recent driver does).
+name: kemeny-bbgpu
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.13
+  - numpy=2.4
+  - numba=0.65
+  - llvmlite=0.47
+  - cudatoolkit=11.8
+  - pytest
